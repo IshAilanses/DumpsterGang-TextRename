@@ -145,6 +145,44 @@ UE4SS 只能运行期操作，所以做法是：
 
 ---
 
+## 和「灭杀员预警」一起用
+
+如果你还装了 [DumpsterGang-ExterminatorWarning](https://github.com/IshAilanses/DumpsterGang-ExterminatorWarning)，会看到一个小瑕疵：
+
+> 灭杀员抬手时，屏幕中央的警告横幅先闪出「**灭杀员要打你了！**」，大约半秒后**突然变成**你设置的替换词（比如「王警卫要打你了！」）。
+
+### 为什么会这样
+
+预警 mod 的文案是写死在它自己 `config.lua` 里的，横幅弹出瞬间用的是原词；本 mod 的定时扫描（默认每 1.5 秒扫一遍屏幕上的 TextBlock）随后扫到这段文字，把它当成普通文本替换掉 —— 于是出现"闪变"。
+
+两个 mod 各干各的，都没错，纯粹是叠在一起才会这样。
+
+### 怎么消掉
+
+把预警 mod 的文案**直接改成替换后的词**，让它一弹出就是对的，本 mod 再扫到也不会动它。
+
+1. 打开这个文件：
+
+   ```
+   ...\Dumpster Gang\RaccoonGame\Binaries\Win64\ue4ss\Mods\DGExterminatorWarning\Scripts\config.lua
+   ```
+
+2. 找到 `message_text`，把里面的「灭杀员」换成你的替换词：
+
+   ```lua
+   -- 改之前
+   message_text = "灭杀员要打你了！"
+
+   -- 改之后（配合本 mod 的 replace_text = "王警卫"）
+   message_text = "王警卫要打你了！"
+   ```
+
+3. 保存，重启游戏。
+
+改完之后横幅**不会再闪变**（已实测）。注意 `config.lua` 属于预警 mod，重装或覆盖升级那个 mod 时会被覆盖回原值，需要再改一次。
+
+---
+
 ## 已知边界
 
 | 情况 | 说明 |

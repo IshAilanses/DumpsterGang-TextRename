@@ -1,0 +1,75 @@
+﻿DGRenameExterminator  ——  把游戏里的「灭杀员」换成你想要的词
+================================================================
+
+版本 1.0.0
+适用：Dumpster Gang（Steam 正式版 / Demo 均可）
+需要：先装好 UE4SS（本包不含运行时）
+
+
+【安装】
+
+  双击  install.bat
+
+  安装器会自动找到游戏目录，把 mod 复制到：
+    <游戏>\RaccoonGame\Binaries\Win64\ue4ss\Mods\DGRenameExterminator\
+
+  如果提示找不到游戏，可以在命令行里指定路径：
+    install.bat -GameWin64 "D:\Steam\steamapps\common\Dumpster Gang\RaccoonGame\Binaries\Win64"
+
+
+  重要：不要右键 install.ps1 → "使用 PowerShell 运行"！
+        Windows 默认执行策略是 Restricted，右键运行必定被拦，
+        报错 running scripts is disabled on this system，窗口一闪就关。
+        用 install.bat 就没这个问题（它内部带了 -ExecutionPolicy Bypass）。
+
+  如果 Windows 弹出蓝色的 SmartScreen 警告：
+    点「更多信息」→「仍要运行」。
+
+
+【需要 UE4SS】
+
+  这个包只含 mod 本身。运行时要另外装 UE4SS：
+    https://github.com/UE4SS-RE/RE-UE4SS/releases
+
+  解压到同一个 Win64 目录，装好后应该有：
+    Win64\dwmapi.dll
+    Win64\ue4ss\UE4SS.dll
+    Win64\ue4ss\Mods\
+
+
+【改词】
+
+  编辑：
+    <游戏>\RaccoonGame\Binaries\Win64\ue4ss\Mods\DGRenameExterminator\Scripts\config.lua
+
+    search_text  = "灭杀员",     -- 要找的词
+    replace_text = "管理员",     -- 换成什么
+    replace_mode = "word",       -- word = 只换词；full = 整句替换
+    dry_run      = false,        -- true = 只记日志不动游戏
+
+  存成 UTF-8，重开游戏生效。
+
+  只想先看看有哪些文本？把 dry_run 设成 true，进游戏逛一圈，
+  然后在 ue4ss\UE4SS.log 里搜 "MATCH:" 即可。
+
+
+【验证】
+
+  启动游戏后，ue4ss\UE4SS.log 里应该出现：
+
+    [DGRenameExterminator] loaded. '灭杀员' -> '管理员' mode=word dry_run=false interval=1500ms
+    [DGRenameExterminator] MATCH: 灭杀员来了。
+    [DGRenameExterminator] RENAMED [69]: 灭杀员来了。  =>  管理员来了。
+    [DGRenameExterminator] scan: blocks=1097 readable=1076 total_replaced=4
+
+  看到 RENAMED 就说明替换成功了。
+
+
+【卸载】
+
+  双击  uninstall.bat
+
+  它会删掉 mod 文件夹并从 mods.txt 移除该行，游戏文本立即恢复原样。
+  这个 mod 不写任何游戏文件，所以删了就是彻底干净。
+
+  手动卸载也简单：删掉 ue4ss\Mods\DGRenameExterminator 文件夹即可。

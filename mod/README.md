@@ -123,6 +123,30 @@ UE4SS 只能运行期操作，所以做法是：
 
 ---
 
+## 和「灭杀员预警」一起用
+
+如果你同时装了 [DumpsterGang-ExterminatorWarning](https://github.com/IshAilanses/DumpsterGang-ExterminatorWarning)，警告横幅会先闪出「灭杀员要打你了！」，半秒后再变成你设置的替换词。
+
+原因：本 mod 每 1.5 秒扫一遍屏幕上的 TextBlock，预警 mod 弹出的原文被它当成普通文本替换了。
+
+**消掉的办法** —— 把预警 mod 的文案直接改成替换后的词：
+
+1. 打开 `...\ue4ss\Mods\DGExterminatorWarning\Scripts\config.lua`
+2. 把 `message_text` 里的「灭杀员」换成你的替换词：
+
+```lua
+-- 改之前
+message_text = "灭杀员要打你了！"
+-- 改之后（配合本 mod 的 replace_text = "王警卫"）
+message_text = "王警卫要打你了！"
+```
+
+3. 保存，重启游戏。横幅就不会再闪变了（已实测）。
+
+> 那个 `config.lua` 属于预警 mod，重装/升级它时会被覆盖回原值，需要再改一次。
+
+---
+
 ## 已知边界
 
 | 情况 | 说明 |
